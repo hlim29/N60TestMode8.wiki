@@ -1,13 +1,13 @@
 
 ![Pasted image 20240531164537](https://github.com/rivvit/N60TestMode8/assets/1877388/f67938a8-d06a-404e-9340-b9b706a012e1)
 
-# Background
+## Background
 
 I have a lot of VHS tapes sitting in my parents' basement that I would love to digitize in the highest possible quality that I can. I recently learned about the [Domesday Duplicator](https://www.youtube.com/watch?v=QDlbwl3f39Q) project and how it can also be used to back-up the RF signals on VHS tapes, so I set out to tap my Sony SLV-N60 VCR so that I could capture the Video RF and and HiFi RF signals from my tapes. It has a very convenient header on its PCB that breaks out the Video RF and HiFi RF signals...except, as I learned after some investigation, the HiFi RF signal is actually merely an envelope signal derived from the left channel.
 
 I found a [service manual](https://www.manualslib.com/manual/683117/Sony-Slv-Ax10.html) online for the VCR and did some investigating. I noticed that the HiFi RF pin (`HF ADJ`) on the aforementioned header comes from the audio processor IC, the Philips TDA9605H. A quick Google search yielded a [datasheet](https://www.alldatasheet.com/datasheet-pdf/pdf/19619/PHILIPS/TDA9605H.html) for the IC, and after reading over it I saw that there was a test mode that the chip could be put into via I²C to change the output of its `ENVOUT` pin (`HF ADJ`) from the envelope to the direct amplified head signal. After some trial and error, I finally managed to get it working, and I will outline the steps to do that in the sections below.
 
-# Description
+## Description
 
 The purpose of this mod is to permanently put the Philips TDA9605H audio processor IC in a Sony SLV-N60 VCR (and theoretically other similar models) into test mode #8, which the datasheet states will change the output of its `ENVOUT` pin to the head amplifier output signal, albeit with a -6 dB attenuation compared to the internal signal of the head amplifier output. The `ENVOUT` pin is broken out on the VCR's PCB as `HF ADJ` on header `CN270`. This means that the HiFi RF carrier signals can be directly captured using a device like the [Domesday Duplicator](https://github.com/simoninns/DomesdayDuplicator/wiki), the [MISRC](https://github.com/Stefan-Olt/MISRC), a [CX Card](https://github.com/oyvindln/vhs-decode/wiki/CX-Cards), or a software-defined radio like the [RTL-SDR](https://github.com/oyvindln/vhs-decode/wiki/RTLSDR).
 
@@ -17,7 +17,7 @@ After you have completed the mod, the VCR can be easily wired back for standard 
 
 WARNING: This mod is destructive. You will be breaking two traces on the PCB, and you risk permanently damaging your VCR if you're not careful. Proceed at your own risk!
 
-# Required Materials
+## Required Materials
 
 ### Hardware
 1. Soldering station
@@ -39,7 +39,7 @@ WARNING: This mod is destructive. You will be breaking two traces on the PCB, an
 3. [BitBang_I2C library by Larry Bank for Arduino](https://www.arduino.cc/reference/en/libraries/bitbang_i2c/)
 
 
-# Instructions
+## Instructions
 
 ### VCR Modification
 
@@ -116,7 +116,7 @@ You will probably want to tin the end of all of your stranded wires running from
 
 From here you can either continue to power the 32u4 from USB every time that you want to use it, or you can power it directly from the optional 5V connection listed above — JUST NOT BOTH AT THE SAME TIME.
 
-# Verification
+## Verification
 
 First and foremost you should be able to see I²C frames coming from the primary I²C interface in the VCR via the Serial Monitor if you enabled logging in the sketch.
 
