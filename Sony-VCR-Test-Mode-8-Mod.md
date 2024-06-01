@@ -58,7 +58,7 @@ We need to get access to the bottom side of the PCB in the VCR...
 We need to cut the traces near the audio processor IC...
 
 1. Remove the metal shield surrounding the audio processor subcircuit.
-2. Very carefully cut the traces shown here (to the right of R304 and R305) with a razor utility knife.
+2. Very carefully cut the traces shown here (to the right of `R304` and `R305`) with a razor utility knife.
 
 ![cut traces here](https://github.com/rivvit/N60TestMode8/assets/1877388/95c9fb7b-e558-48ff-b093-b56209990b15)
 
