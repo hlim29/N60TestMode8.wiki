@@ -15,7 +15,7 @@ To achieve this you will need to break the I²C traces going to the TDA9605H and
 
 After you have completed the mod, the VCR can be easily wired back for standard operation just by removing the pairs of I²C wires from the breadboard and tying them together.
 
-WARNING: This mod is destructive. You will be breaking two traces on the PCB, and you risk permanently damaging your VCR if you're not careful. Proceed at your own risk!
+**WARNING**: This mod is destructive. You will be breaking two traces on the PCB, and you risk permanently damaging your VCR if you're not careful. Proceed at your own risk!
 
 ## Required Materials
 
