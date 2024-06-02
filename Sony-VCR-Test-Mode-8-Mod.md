@@ -108,7 +108,7 @@ You will probably want to tin the end of all of your stranded wires running from
 
 ### Software
 
-1. Open the sketch file in Arduino.
+1. Open the [sketch file](https://github.com/rivvit/N60TestMode8/blob/main/N60TestMode8.ino) in Arduino.
 2. Select the ItsyBitsy 32u4 5V board from Tools -> Board.
 3. Select the corresponding COM port for the board from Tools -> Port.
 4. Optional: set the `ENABLE_LOGGING` flag to `1` to observe frames coming from the primary I²C node in the VCR in Arduino's Serial Monitor.
