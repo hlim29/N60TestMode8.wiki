@@ -129,6 +129,6 @@ RX 8 bytes: 7 50 7B C0 2 3A 40 40
 ...
 ```
 
-You should then be able to use an RTL-SDR to tap the `HF ADJ` pin from the `CN270` header in the VCR and observe/listen to the Left & Right carrier frequencies in an application like [SDR++](https://www.sdrpp.org/) while a tape with a known HiFi audio track is playing. Please note that there is a DC offset on the output signal, so make sure to use a capacitor to block the offset.
+You should then be able to use an RTL-SDR to tap the `HF ADJ` pin from the `CN270` header in the VCR and observe/listen to the Left & Right carrier frequencies in an application like [SDR++](https://www.sdrpp.org/) (Direct Sampling "Q branch" option) while a tape with a known HiFi audio track is playing. Please note that there is a DC offset on the output signal, so make sure to use a capacitor to block the offset.
 
 ![Test Mode 8 SDR++](https://github.com/rivvit/N60TestMode8/assets/1877388/9ffc3c9d-cf69-4ab0-973b-1bf1107cf225)
