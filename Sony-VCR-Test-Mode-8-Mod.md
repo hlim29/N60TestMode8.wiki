@@ -51,7 +51,7 @@ We need to get access to the bottom side of the PCB in the VCR...
 4. Remove the rear panel.
 5. Remove the screws that fasten the PCB to the bottom metal chassis.
 
-![Pasted image 20240531164404](https://github.com/rivvit/N60TestMode8/assets/1877388/0b8cccf7-4a29-4ee2-a82a-6ea7fc9f5255)
+![remove these screws](https://github.com/rivvit/N60TestMode8/assets/1877388/5bd48069-a80e-4c42-b3b2-6e12102497aa)
 
 6. Lift the PCB assembly away from the bottom chassis piece and carefully flip it over.
 
