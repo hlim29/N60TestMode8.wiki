@@ -134,4 +134,4 @@ You should then be able to use an RTL-SDR to tap the `HF ADJ` pin from the `CN27
 ![Test Mode 8 SDR++](https://github.com/rivvit/N60TestMode8/assets/1877388/9ffc3c9d-cf69-4ab0-973b-1bf1107cf225)
 
 ## Notes
-- After a little bit of testing, this mod appears to introduce a little bit of noise on the analog audio output connections of the VCR when both of the new I2C leads are tied together (e.g. mod chip removed). An easy fix in my case was to simply disconnect one of the leads after playback had started. The noise instantly disappeared, and I was able to make a clean recording from the analog outs.
+- After a little bit of testing, this mod appears to introduce a little bit of noise on the analog audio output connections of the VCR when both of the new I2C leads are tied together (e.g. mod chip removed). An easy fix in my case was to simply disconnect the clock line after playback had started. The noise instantly disappeared, and I was able to make a clean recording from the analog outs.
