@@ -1,5 +1,4 @@
-
-![Pasted image 20240531164537](https://github.com/rivvit/N60TestMode8/assets/1877388/f67938a8-d06a-404e-9340-b9b706a012e1)
+![VCR](https://github.com/user-attachments/assets/6cdd8842-1804-47d3-9e0d-4369d556c6f2)
 
 ## Background
 
@@ -7,8 +6,10 @@ This wiki is a fork of [rivvit's Test Mode 8 wiki](https://github.com/rivvit/N60
 
 This document is applicable to other similar models: ED818/ED919
 
+This document may also be applicable to: ED815/ED817/ED818/ED915/ED919/EZ715/EZ717
+
 ## Context
-Some Sony VCRs have a very convenient header on its PCB that breaks out the Video RF and HiFi RF signals... except, the HiFi RF signal is actually merely an envelope signal derived from the left channel.
+Some Sony VCRs have a very convenient header on their PCB that breaks out the Video RF and HiFi RF signals... except, the HiFi RF signal is actually merely an envelope signal derived from the left channel.
 
 The HiFi RF pin (`HF ADJ`) on the aforementioned header comes from the audio processor IC, the Philips TDA9605H. A quick Google search yielded a [datasheet](https://www.alldatasheet.com/datasheet-pdf/pdf/19619/PHILIPS/TDA9605H.html) for the IC. There is a test mode that the chip could be put into via I²C to change the output of its `ENVOUT` pin (`HF ADJ`) from the envelope to the direct amplified head signal. After some trial and error, rivvit finally managed to get it working. The steps, which are adapted for the SLV-LF1, are outlined below.
 
@@ -35,7 +36,7 @@ After you have completed the mod, the VCR can be easily wired back for standard 
 7. Wire cutter
 8. Wire stripper
 9. Arduino Uno*
-10. Micro-USB cable
+10. USB-B cable
 11. Razor utility knife
 12. Kapton tape (optional)  
 
@@ -55,47 +56,44 @@ After you have completed the mod, the VCR can be easily wired back for standard 
 We need to get access to the bottom side of the PCB in the VCR...
 
 1. Remove the top cover of the VCR.
-2. Remove the three wired connections to the front panel.
+2. Remove the two wired connections to the front panel.
 3. Remove the front panel.
 4. Remove the rear panel.
 5. Remove the screws that fasten the PCB to the bottom metal chassis.
 
-![remove these screws](https://github.com/rivvit/N60TestMode8/assets/1877388/5bd48069-a80e-4c42-b3b2-6e12102497aa)
+![Screws](https://github.com/user-attachments/assets/8c39962c-0647-4dbe-9450-c558619f4bce)
+
 
 6. Lift the PCB assembly away from the bottom chassis piece and carefully flip it over.
 
 We need to cut the traces near the audio processor IC...
 
-1. Very carefully cut the traces marked with `x` (to the right of `R304` and `R305`) with a razor utility knife.
+![Circuitry](https://github.com/user-attachments/assets/20004973-536e-4a08-98d7-c175c5356704)
 
-![cut traces here](https://github.com/rivvit/N60TestMode8/assets/1877388/95c9fb7b-e558-48ff-b093-b56209990b15)
 
+1. Very carefully cut the traces marked with `x` (to the right of `R304` and left of `JW432`) with a razor utility knife.
 2. Use your multimeter to verify that there is no continuity between the following locations:
 	- `JW433` and `R304`
 	- `JW432` and `R305`
 
 Solder the wires for both sets of `SCL` and `SDA` lines. Try to keep the length as short as possible, but make sure that there is enough slack so that you can run the wires out of the back of the VCR and manoeuvre them to your breadboard (~40-50 cm).
 
-1. Solder wire at `JW433` (`SDA` from VCR's primary I²C node).
-2. Solder wire at `JW432` (`SCL` from VCR's primary I²C node).
-
-![primary i2c solder points](https://github.com/rivvit/N60TestMode8/assets/1877388/a478e8f5-e6e5-4e6d-9425-1d52b51b0d59)
-
-3. Solder wire at side of `R304` where trace was cut (`SDA` to TDA9605H).
-4. Solder wire at side of `R305` where trace was cut (`SCL` to TDA9605H).
+3. Solder wire at `JW433` (`SDA` from VCR's primary I²C node).
+4. Solder wire at `JW432` (`SCL` from VCR's primary I²C node).
+5. Solder wire at side of `R304` where trace was cut (`SDA` to TDA9605H).
+6. Solder wire at side of `R305` where trace was cut (`SCL` to TDA9605H).
 
 ![Pasted image 20240531165932](https://github.com/rivvit/N60TestMode8/assets/1877388/d81b5bc7-e66c-4838-9ac4-378e208dd11d)
 
-5. Apply a strip of Kapton tape over each set of connections.
-6. Once again with your multimeter, assure that there is no continuity between each pair of wires.
-7. Reassemble the VCR except for the top cover.
-8. Cut a wire of similar length and fasten it under this screw to provide a ground reference to the microcontroller.
-
-![Pasted image 20240531170505](https://github.com/rivvit/N60TestMode8/assets/1877388/2afca44c-8569-4200-8959-68cd10b03bcd)
+7. Apply a strip of Kapton tape over each set of connections.
+8. Once again with your multimeter, ensure that there is no continuity between each pair of wires.
+8. Test again with your multimeter, and check that there is continuity when the pair of wires are joined.
+9. Reassemble the VCR except for the top cover.
+10. Cut a wire of similar length and fasten it under this screw to provide a ground reference to the microcontroller.
 
 ### Breadboard Assembly & Connection
 
-You will probably want to install Dupont connectors at the end of all of your stranded wires running from the VCR so that you can easily insert them into the breadboard holes.
+You will probably want to install Dupont connectors at the end of all of your stranded wires running from the VCR so that you can easily insert them into the breadboard/Uno holes.
 
 1. Connect the ground wire that you ran from your VCR to one of the ground pins on the Uno.
 2. Connect the `5V` pin to the breadboard
@@ -104,7 +102,7 @@ You will probably want to install Dupont connectors at the end of all of your st
 5. Connect the pair of I²C wires that you soldered to `JW433` and `JW432` to the respective pins on the Uno (`JW433` -> `SDA`, `JW432` -> `SCL`).
 6. Connect the pair of I²C wires that you soldered to `R304` and `R305` to the end of the `A0` and `A1` rows (`R304` -> `A0`, `R305` -> `A1`).
 
-![fully assembled breadboard](https://github.com/rivvit/N60TestMode8/assets/1877388/772ba2e1-ff44-4384-88ea-e44ade7ed083)
+![Breadboard](https://github.com/user-attachments/assets/cca3da3e-c1ac-4b37-af50-d83343df6b8a)
 
 ### Software
 
@@ -113,8 +111,6 @@ You will probably want to install Dupont connectors at the end of all of your st
 3. Select the corresponding COM port for the board from Tools -> Port.
 4. Optional: set the `ENABLE_LOGGING` flag to `1` to observe frames coming from the primary I²C node in the VCR in Arduino's Serial Monitor.
 5. Press the Upload button to compile the project and upload it to the Uno. When it's finished uploading, it will begin working right away.
-
-From here you can either continue to power the Uno from USB every time that you want to use it, or you can power it directly from the optional 5V connection listed above — JUST NOT BOTH AT THE SAME TIME.
 
 ## Verification
 
@@ -131,7 +127,9 @@ RX 8 bytes: 7 50 7B C0 2 3A 40 40
 
 You should then be able to use an RTL-SDR to tap the `HF ADJ` pin from the `CN202` header in the VCR and observe/listen to the Left & Right carrier frequencies in an application like [SDR++](https://www.sdrpp.org/) (Direct Sampling "Q branch" option) while a tape with a known HiFi audio track is playing. Please note that there is a DC offset on the output signal, so make sure to use a capacitor to block the offset.
 
-![Test Mode 8 SDR++](https://github.com/rivvit/N60TestMode8/assets/1877388/9ffc3c9d-cf69-4ab0-973b-1bf1107cf225)
+At the time of writing, I was waiting for my DC blocker, which is why the frequencies are off.
+
+![Test mode](https://github.com/user-attachments/assets/9bbaff8d-005f-4290-9c2a-a8cddc81f6e3)
 
 ## Notes
 - After a little bit of testing, this mod appears to introduce a little bit of noise on the analog audio output connections of the VCR when both of the new I2C leads are tied together (e.g. mod chip removed). An easy fix in my case was to simply disconnect the clock line after playback had started. The noise instantly disappeared, and I was able to make a clean recording from the analog outs.
