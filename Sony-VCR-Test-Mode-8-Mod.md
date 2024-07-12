@@ -82,9 +82,6 @@ Solder the wires for both sets of `SCL` and `SDA` lines. Try to keep the length 
 4. Solder wire at `JW432` (`SCL` from VCR's primary I²C node).
 5. Solder wire at side of `R304` where trace was cut (`SDA` to TDA9605H).
 6. Solder wire at side of `R305` where trace was cut (`SCL` to TDA9605H).
-
-![Pasted image 20240531165932](https://github.com/rivvit/N60TestMode8/assets/1877388/d81b5bc7-e66c-4838-9ac4-378e208dd11d)
-
 7. Apply a strip of Kapton tape over each set of connections.
 8. Once again with your multimeter, ensure that there is no continuity between each pair of wires.
 8. Test again with your multimeter, and check that there is continuity when the pair of wires are joined.
